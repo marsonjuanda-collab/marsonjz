@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traphel - Agen Penyedia layanan Travel Terpercaya</title>
+
+    <!-- Flatpickr untuk date time picker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- animation css -->
+    
+    <!-- Favicon -->
+    <link href="#" rel="stylesheet">
+ 
+
+</head>
+<body>
+
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid">
+            <!-- Left: Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img class="logo-img" src="img/traphel-logo-icon.png" alt="Traphel Logo">
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Middle: Menu -->
+            <div class="collapse navbar-collapse justify-content-lg-center" id="navbarNav">
+                <ul class="navbar-nav g-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#beranda">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#keunggulan">Keunggulan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tentang">Tentang Kami</a>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="all-rute.html" id="ruteDropdown" role="button" data-bs-toggle="dropdown" data-bs-trigger="hover focus" aria-expanded="false">
+                            Rute & Harga
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="ruteDropdown">
+                            <li><a class="dropdown-item" href="all-rute.html?filter+sumatra">Sumatra</a></li>
+                            <li><a class="dropdown-item" href="all-rute.html?filter=jawa">Jawa</a></li>
+                            <li><a class="dropdown-item" href="all-rute.html?filter=kalimantan">Kalimantan</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="all-rute.html">Semua Rute</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kontak">Kontak</a>
+                    </li>
+                    <li class="nav-item d-lg-none">
+                        <a href="#livechat"><button class="btn-second btn-live-chat">Bantuan</button></a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right: Live Chat Button (hidden on mobile) -->
+            <div class="d-flex d-none d-lg-block">
+                <a href="#livechat"><button class="btn-second btn-live-chat">Bantuan</button></a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda" >
+        <div class="container">
+            <div class="row align-items-center pt-4 mt-5"> 
+                <!-- Left Content -->
+                <div class="col-lg-6  mb-lg-0">
+                    <h1 class="hero-headline">
+                        <span class="highlight">Traphel</span> Platform Agen Travel Kalimantan Jawa Sumatra
+                    </h1>
+                    <p class="hero-description">
+                        Menjadi platform booking travel door to door dan carter terpercaya nomor satu di Indonesia yang memberikan pengalaman perjalanan aman, nyaman, dan efisien bagi setiap pelanggan
+
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#layanan" class="btn-custom">Layanan Kami</a>
+                        <a href="#tentang" class="btn-second mx-2">Tentang Kami</a>
+                    </div>
+                </div>
+
+
+                <!-- Right Form -->
+                 
+                <div class="col-lg-5 col-md-12 form-section">
+                    <div class="booking-form-wrapper-mini">
+                        <h3 class="form-title-mini">Pesan Travel</h3>
+                    
+                        <form id="bookingForm">
+                            <!-- Row 1: Nama Lengkap - Nomor WhatsApp -->
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-group-mini">
+                                        <label>Nama Lengkap</label>
+                                        <input type="text" class="form-control-mini" id="nama" placeholder="Masukkan nama lengkap" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group-mini">
+                                        <label>Nomor WhatsApp</label>
+                                        <input type="tel" class="form-control-mini" id="wa" placeholder="081234567890" required>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Row 2: Tanggal & Jam - Jumlah Orang -->
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-group-mini">
+                                        <label>Tanggal & Waktu</label>
+                                        <input type="datetime-local" class="form-control-mini" id="jadwal" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group-mini">
+                                        <label>Jumlah Orang</label>
+                                        <select class="form-select-mini" id="jumlahOrang" required>
+                                            <option value="1">1 Orang</option>
+                                            <option value="2">2 Orang</option>
+                                            <option value="3">3 Orang</option>
+                                            <option value="4">4 Orang</option>
+                                            <option value="5">5 Orang</option>
+                                            <option value="6">6 Orang</option>
+                                            <option value="7">7 Orang</option>
+                                            <option value="8">8 Orang</option>
+                                            <option value="9">9 Orang</option>
+                                            <option value="10">10+ Orang (Hubungi CS)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                    
+                            <!-- Row 3: Titik Jemput - Lokasi Tujuan -->
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-group-mini">
+                                        <label>Titik Jemput</label>
+                                        <input type="text" class="form-control-mini" id="jemput" placeholder="Titik Jemput Anda" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group-mini">
+                                        <label>Lokasi Tujuan</label>
+                                        <input type="text" class="form-control-mini" id="tujuan" placeholder="Lokasi Tujuan Anda" required>
+                                    </div>
+                                </div>
+                            </div>
+        
+                        
+                            <!-- Tombol Pesan Sekarang -->
+                            <button type="submit" class="btn-submit-mini" id="submitBtn">
+                                <i class="bi bi-send"></i> Pesan Sekarang
+                            </button>
+                        
+                            <!-- Action Buttons (Batalkan - Detail) -->
+                            <div class="action-buttons" id="actionButtons" style="display: none;">
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <button type="button" class="btn-action btn-batal" id="cancelBtn">
+                                            <i class="bi bi-x-circle"></i> Batalkan Pesanan
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button type="button" class="btn-action btn-detail" id="detailBtn">
+                                            <i class="bi bi-eye"></i> Detail Pesanan
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Modal Detail Pesanan -->
+                <div id="detailModal" class="detail-modal">
+                    <div class="detail-modal-content">
+                        <div class="detail-modal-header">
+                            <h3><i class="bi bi-receipt"></i> Detail Pesanan</h3>
+                            <span class="detail-modal-close">&times;</span>
+                        </div>
+                        <div class="detail-modal-body" id="detailModalBody">
+                            <!-- Isi detail akan diisi JavaScript -->
+                        </div>
+                        <div class="detail-modal-footer">
+                            <button class="btn-modal-close">Tutup</button>
+                        </div>
+                    </div>
+                </div>
+                        
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Keunggulan Section -->
+    <section id="keunggulan" class="keunggulan-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Kenapa Memilih Traphel?</h2>
+                    <p class="section-subtitle">Layanan travel profesional dengan kenyamanan dan keamanan terbaik</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="keunggulan-card">
+                        <div class="icon-wrapper">
+                            <i class="bi bi-house-door"></i>
+                        </div>
+                        <h3 class="card-title">Door to Door Service</h3>
+                        <p class="card-description">Layanan jemput langsung dari rumah ke destinasi tanpa repot.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="keunggulan-card">
+                        <div class="icon-wrapper">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+                        <h3 class="card-title">Driver Profesional</h3>
+                        <p class="card-description">Driver berpengalaman dan terlatih untuk perjalanan aman.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="keunggulan-card">
+                        <div class="icon-wrapper">
+                            <i class="bi bi-car-front"></i>
+                        </div>
+                        <h3 class="card-title">Armada Nyaman</h3>
+                        <p class="card-description">Kendaraan modern dan terawat untuk kenyamanan maksimal.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="keunggulan-card">
+                        <div class="icon-wrapper">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <h3 class="card-title">Tepat Waktu</h3>
+                        <p class="card-description">Komitmen ketepatan waktu untuk perjalanan tanpa khawatir.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="keunggulan-card">
+                        <div class="icon-wrapper">
+                            <i class="bi bi-cash"></i>
+                        </div>
+                        <h3 class="card-title">Harga Transparan</h3>
+                        <p class="card-description">Tarif jelas tanpa biaya tersembunyi, sesuai kebutuhan.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="keunggulan-card">
+                        <div class="icon-wrapper">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <h3 class="card-title">Layanan 24 Jam</h3>
+                        <p class="card-description">Dukungan pelanggan siap membantu kapan saja Anda butuh.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Tentang Kami Section -->
+    <section id="tentang" class="tentang-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Left: Image -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="tentang-image-wrapper">
+                        <img src="img/about-traphel.png" alt="Travel illustration" class="tentang-image">
+                    </div>
+                </div>
+                <!-- Right: Content -->
+                <div class="col-lg-6">
+                    <div class="tentang-content">
+                        <h2 class="tentang-title">Tentang Traphel</h2>
+                        <p class="tentang-subtitle">Solusi Travel Nyaman & Terpercaya</p>
+                        <div class="tentang-description">
+                            <p>Traphel lahir dari kebutuhan perjalanan yang lebih mudah, menghadirkan layanan door-to-door dan carter dengan kenyamanan serta kepercayaan pelanggan sebagai prioritas utama.</p>
+                            <p>Kami tumbuh dengan semangat melayani, menjembatani mobilitas di Jawa, Sumatra, dan Kalimantan, memastikan setiap perjalanan terasa aman, praktis, dan menyenangkan.</p>
+                        </div>
+                        <a href="#kontak" class="btn-custom">Hubungi Kami</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="about-company-section" id="tentang-perusahaan">
+            <div class="container">
+                <div class="about-company-wrapper">
+                    <!-- Header -->
+                    <div class="about-company-header">
+                        <div class="section-badge-center">Cerita Perjalanan Kami</div>
+                        <h2 class="section-title-center">Agensi Travel <span class="highlight">Terpercaya</span></h2>
+                        <p class="section-subtitle-center">Melayani perjalanan antar kota dengan nyaman dan penuh kepastian</p>
+                    </div>
+                
+                    <!-- Konten Teks -->
+                    <div class="about-company-content">
+                        <div class="company-text">
+                            <p>
+                            Traphel bukan sekadar agen travel, melainkan sahabat perjalanan yang memahami cerita setiap pelanggan.
+                            Kami hadir untuk memudahkan langkah, dari pintu rumah hingga tujuan akhir, dengan layanan carter fleksibel dan sistem pemesanan sederhana.
+                            Setiap perjalanan adalah kisah baru, dan kami ingin menjadi bagian dari cerita itu—memberikan pengalaman efisien, penuh kenyamanan, serta meninggalkan kesan manis di hati setiap penumpang. Lebih dari
+                            sekadar transportasi, Traphel adalah jembatan yang menghubungkan impian dan tujuan, menghadirkan rasa aman di setiap perjalanan jauh maupun dekat.  
+                            </p>
+                            <p>
+                             Dengan tim profesional, armada terawat, dan komitmen pada kualitas, kami memastikan setiap perjalanan menjadi pengalaman berharga yang layak dikenang.
+                             Kami percaya bahwa perjalanan bukan hanya tentang berpindah tempat, tetapi tentang menciptakan momen, membangun kenangan, dan menemukan arti baru dalam setiap langkah.
+                             Traphel hadir untuk menjadikan setiap perjalanan lebih berarti, lebih hangat, dan lebih dekat dengan hati.
+                            </p>
+                        </div>
+
+                        <!-- Nilai Utama -->
+                        <div class="company-values">
+                            <div class="value-item">
+                                <div class="value-icon">
+                                    <i class="bi bi-emoji-smile"></i>
+                                </div>
+                                <div class="value-text">
+                                    <h4>Nyaman</h4>
+                                    <p>Armada terawat dan fasilitas lengkap untuk perjalanan yang menyenangkan</p>
+                                </div>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon">
+                                    <i class="bi bi-shield-check"></i>
+                                </div>
+                                <div class="value-text">
+                                    <h4>Aman</h4>
+                                    <p>Driver profesional dan asuransi perjalanan untuk keamanan maksimal</p>
+                                </div>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon">
+                                    <i class="bi bi-receipt"></i>
+                                </div>
+                                <div class="value-text">
+                                    <h4>Transparan</h4>
+                                    <p>Harga jelas tanpa biaya tersembunyi, sesuai kesepakatan awal</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+    <!-- rute populer -->
+    <section class="rute-populer-section" id="rute-populer" style="padding: 80px 0; background: var(--bg-section);">
+        <div class="container">
+            <div class="about-company-header">
+                <div class="section-badge-center">Rute Populer Kami</div>
+                        <h2 class="section-title-center">Platform Booking Travel <span class="highlight">Terpercaya</span></h2>
+                        <p class="section-subtitle-center">Melayani perjalanan antar kota dengan nyaman dan penuh kepastian</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- RUTE 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="rute-card-page">
+                        <div class="region-badge region-sumatra">Sumatra</div>
+                        <div class="rute-card-header">
+                            <h3><i class="bi bi-bus-front"></i> Travel by Traphel</h3>
+                        </div>
+                        <div class="rute-card-body">
+                            <div class="rute-route">
+                                <i class="bi bi-geo-alt-fill"></i> Medan 
+                                <i class="bi bi-arrow-right"></i> 
+                                <i class="bi bi-geo-alt-fill"></i> Bukit Tinggi
+                            </div>
+                            <div class="rute-details">
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-cash"></i> Harga</span>
+                                    <span class="detail-value price">Rp 100.000 / org</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-clock"></i> Estimasi Perjalanan</span>
+                                    <span class="detail-value">1-2 Jam</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-rulers"></i> Jarak Tempuh</span>
+                                    <span class="detail-value">100 km</span>
+                                </div>
+                            </div>
+                            <div class="rute-footer">
+                                <a href="rute-harga.html?filter=sumatra" class="btn-order-now">Pesan Sekarang</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RUTE 2 -->
+                <div class="col-lg-4 col-md-6"">
+                    <div class="rute-card-page">
+                        <div class="region-badge region-jawa">Jawa</div>
+                        <div class="rute-card-header">
+                            <h3><i class="bi bi-bus-front"></i> Travel by Traphel</h3>
+                        </div>
+                        <div class="rute-card-body">
+                            <div class="rute-route">
+                                <i class="bi bi-geo-alt-fill"></i> Jakarta 
+                                <i class="bi bi-arrow-right"></i> 
+                                <i class="bi bi-geo-alt-fill"></i> Semarang
+                            </div>
+                            <div class="rute-details">
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-cash"></i> Harga</span>
+                                    <span class="detail-value price">Rp 100.000 / org</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-clock"></i> Estimasi Perjalanan</span>
+                                    <span class="detail-value">1-2 Jam</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-rulers"></i> Jarak Tempuh</span>
+                                    <span class="detail-value">100 km</span>
+                                </div>
+                            </div>
+                            <div class="rute-footer">
+                                <a href="rute-harga.html?filter=sumatra" class="btn-order-now">Pesan Sekarang</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RUTE 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="rute-card-page">
+                        <div class="region-badge region-kalimantan">Kalimantan</div>
+                        <div class="rute-card-header">
+                            <h3><i class="bi bi-bus-front"></i> Travel by Traphel</h3>
+                        </div>
+                        <div class="rute-card-body">
+                            <div class="rute-route">
+                                <i class="bi bi-geo-alt-fill"></i> Banjarmasin 
+                                <i class="bi bi-arrow-right"></i> 
+                                <i class="bi bi-geo-alt-fill"></i> Palangka Raya
+                            </div>
+                            <div class="rute-details">
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-cash"></i> Harga</span>
+                                    <span class="detail-value price">Rp 100.000 / org</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-clock"></i> Estimasi Perjalanan</span>
+                                    <span class="detail-value">1-2 Jam</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-rulers"></i> Jarak Tempuh</span>
+                                    <span class="detail-value">100 km</span>
+                                </div>
+                            </div>
+                            <div class="rute-footer">
+                                <a href="all-rute.html" class="btn-order-now">Rute Lainnya</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RUTE 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="rute-card-page">
+                        <div class="region-badge region-sumatra">Sumatra</div>
+                        <div class="rute-card-header">
+                            <h3><i class="bi bi-bus-front"></i> Travel by Traphel</h3>
+                        </div>
+                        <div class="rute-card-body">
+                            <div class="rute-route">
+                                <i class="bi bi-geo-alt-fill"></i> Medan 
+                                <i class="bi bi-arrow-right"></i> 
+                                <i class="bi bi-geo-alt-fill"></i> Bukit Tinggi
+                            </div>
+                            <div class="rute-details">
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-cash"></i> Harga</span>
+                                    <span class="detail-value price">Rp 100.000 / org</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-clock"></i> Estimasi Perjalanan</span>
+                                    <span class="detail-value">1-2 Jam</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-rulers"></i> Jarak Tempuh</span>
+                                    <span class="detail-value">100 km</span>
+                                </div>
+                            </div>
+                            <div class="rute-footer">
+                                <a href="rute-harga.html?filter=sumatra" class="btn-order-now">Pesan Sekarang</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RUTE 2 -->
+                <div class="col-lg-4 col-md-6"">
+                    <div class="rute-card-page">
+                        <div class="region-badge region-jawa">Jawa</div>
+                        <div class="rute-card-header">
+                            <h3><i class="bi bi-bus-front"></i> Travel by Traphel</h3>
+                        </div>
+                        <div class="rute-card-body">
+                            <div class="rute-route">
+                                <i class="bi bi-geo-alt-fill"></i> Jakarta 
+                                <i class="bi bi-arrow-right"></i> 
+                                <i class="bi bi-geo-alt-fill"></i> Semarang
+                            </div>
+                            <div class="rute-details">
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-cash"></i> Harga</span>
+                                    <span class="detail-value price">Rp 100.000 / org</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-clock"></i> Estimasi Perjalanan</span>
+                                    <span class="detail-value">1-2 Jam</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-rulers"></i> Jarak Tempuh</span>
+                                    <span class="detail-value">100 km</span>
+                                </div>
+                            </div>
+                            <div class="rute-footer">
+                                <a href="rute-harga.html?filter=sumatra" class="btn-order-now">Pesan Sekarang</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RUTE 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="rute-card-page">
+                        <div class="region-badge region-kalimantan">Kalimantan</div>
+                        <div class="rute-card-header">
+                            <h3><i class="bi bi-bus-front"></i> Travel by Traphel</h3>
+                        </div>
+                        <div class="rute-card-body">
+                            <div class="rute-route">
+                                <i class="bi bi-geo-alt-fill"></i> Banjarmasin 
+                                <i class="bi bi-arrow-right"></i> 
+                                <i class="bi bi-geo-alt-fill"></i> Palangka Raya
+                            </div>
+                            <div class="rute-details">
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-cash"></i> Harga</span>
+                                    <span class="detail-value price">Rp 100.000 / org</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-clock"></i> Estimasi Perjalanan</span>
+                                    <span class="detail-value">1-2 Jam</span>
+                                </div>
+                                <div class="rute-detail-item">
+                                    <span class="detail-label"><i class="bi bi-rulers"></i> Jarak Tempuh</span>
+                                    <span class="detail-value">100 km</span>
+                                </div>
+                            </div>
+                            <div class="rute-footer">
+                                <a href="rute-harga.html?filter=sumatra" class="btn-order-now">Pesan Sekarang</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Lihat Semua Rute -->
+            <div class="text-center mt-5">
+                <a href="Asset/page/rute-harga.html" class="btn-custom">Lihat Semua Rute</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- contact section -->
+    <section class="contact-section" id="kontak">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-badge-center">Hubungi Kami</div>
+            <h2 class="section-title-center">Siap Melayani <span class="highlight">Perjalanan Anda</span></h2>
+            <p class="section-subtitle-center">Tim customer service kami siap membantu 24 jam</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Card 1: WhatsApp -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="bi bi-whatsapp"></i>
+                </div>
+                <h3>WhatsApp</h3>
+                <p>Fast response untuk pemesanan & pertanyaan</p>
+                <div class="contact-detail">
+                    <span class="contact-number">+62 812 3456 7890</span>
+                </div>
+                <a href="https://wa.me/6281234567890" class="contact-btn whatsapp-btn">
+                    <i class="bi bi-chat-dots"></i> Chat Sekarang
+                </a>
+            </div>
+
+            <!-- Card 2: Telepon -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="bi bi-telephone"></i>
+                </div>
+                <h3>Telepon</h3>
+                <p>Layanan pelanggan 24 jam</p>
+                <div class="contact-detail">
+                    <span class="contact-number">(061) 1234 5678</span>
+                </div>
+                <a href="tel:+6281234567890" class="contact-btn call-btn">
+                    <i class="bi bi-telephone-fill"></i> Hubungi Sekarang
+                </a>
+            </div>
+
+            <!-- Card 3: Email -->
+            <div class="contact-card" >
+                <div class="contact-icon">
+                    <i class="bi bi-envelope"></i>
+                </div>
+                <h3>Email</h3>
+                <p>Kirim pertanyaan melalui email</p>
+                <div class="contact-detail">
+                    <span class="contact-email">info@traphel.com</span>
+                </div>
+                <a href="mailto:info@traphel.com" class="contact-btn email-btn">
+                    <i class="bi bi-envelope-fill"></i> Kirim Email
+                </a>
+            </div>
+
+            <!-- Card 4: Alamat -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="bi bi-building"></i>
+                </div>
+                <h3>Kantor Pusat</h3>
+                <p>Kunjungi kantor kami</p>
+                <div class="contact-detail">
+                    <span class="contact-address">Jl. Perintis Kemerdekaan No. 123<br>Jakarta Pusat, Indonesia</span>
+                </div>
+                <a href="https://maps.google.com/?q=Jakarta+Pusat" target="_blank" class="contact-btn map-btn">
+                    <i class="bi bi-geo-alt-fill"></i> Lihat Peta
+                </a>
+            </div>
+        </div>
+
+        <!-- Jam Operasional -->
+        <div class="operational-hours">
+            <div class="hours-icon">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div class="hours-text">
+                <h4>Jam Operasional</h4>
+                <p>Senin - Minggu : <span>24 Jam Nonstop</span></p>
+                <small>Customer service siap membantu kapan saja</small>
+            </div>
+        </div>
+
+        <!-- Social Media Links -->
+        <div class="social-media">
+            <h4>Ikuti Kami</h4>
+            <div class="social-links">
+            <a href="#" class="contact-link"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="contact-link"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="contact-link"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="contact-link"><i class="bi bi-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- CTA Section - Ajak Mulai Perjalanan -->
+    <section id="cta-perjalanan" class="cta-perjalanan-section">
+        <div class="container">
+            <div class="cta-perjalanan-wrapper">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mb-4 mb-lg-0">
+                        <h2 class="cta-perjalanan-title">Siap Memulai Perjalanan Bersama Traphel?</h2>
+                        <p class="cta-perjalanan-subtitle">Pesan sekarang dan nikmati perjalanan aman & nyaman ke berbagai destinasi. Layanan door to door terpercaya.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <div class="cta-perjalanan-buttons">
+                            <a href="#formbooking" class="btn-backup">Pesan Sekarang</a>
+                            <a href="#kontak" class="btn-second">Hubungi Kami →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer Section - Sederhana & Elegan -->
+             <footer class="footer-simple">
+            <div class="container">
+                <div class="footer-simple-content">
+                    <!-- Logo & Brand -->
+                    <div class="footer-simple-brand">
+                        <img src="img/traphel-logo-footer.png" alt="Traphel Logo" class="footer-simple-logo">
+                        <p class="footer-simple-tagline">Agen Travel Door to Door Terpercaya<br>Melayani Sumatra, Jawa & Kalimantan</p>
+                    </div>
+                
+                    <!-- Links & Kontak -->
+                    <div class="footer-simple-links">
+                        <div class="footer-simple-col">
+                            <h4>Tentang</h4>
+                            <ul>
+                                <li><a href="#tentang-kami">Tentang Kami</a></li>
+                                <li><a href="#keunggulan">Keunggulan</a></li>
+                                <li><a href="#testimoni">Testimoni</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-simple-col">
+                            <h4>Layanan</h4>
+                            <ul>
+                                <li><a href="#rute-populer">Rute Populer</a></li>
+                                <li><a href="#bookingForm">Pesan Travel</a></li>
+                                <li><a href="#kontak">Bantuan</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-simple-col">
+                            <h4>Kontak</h4>
+                            <ul>
+                                <li><i class="bi bi-whatsapp"></i> <a href="#">+62 812 3456 7890</a></li>
+                                <li><i class="bi bi-envelope"></i> <a href="#">info@traphel.com</a></li>
+                                <li><i class="bi bi-geo-alt"></i> <span>Jakarta, Indonesia</span></li>
+                            </ul>
+                        </div>
+                        <div class="footer-simple-col">
+                            <h4>Ikuti Kami</h4>
+                            <div class="footer-simple-social">
+                                <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                                <a href="#" class="social-link"><i class="bi bi-whatsapp"></i></a>
+                                <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+                            </div>
+                            <a href="#tentang" class="btn-second my-3">Order Sekarang</a>
+                        </div>
+                    </div>
+                
+                    <!-- Copyright -->
+                    <div class="footer-simple-bottom">
+                        <div class="footer-simple-copyright">
+                            <p>© 2026 Traphel. All Rights Reserved.</p>
+                            <p class="footer-simple-credit">Web Design By Marson</p>
+                        </div>
+                        <div class="footer-simple-policy">
+                            <a href="#">Privacy Policy</a>
+                            <span>•</span>
+                            <a href="#">Terms of Service</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+
+
+
+        
+    
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+        <!-- SCRIPT UTAMA (Letakkan di folder yang sama dengan index.html) -->
+        <script src="script.js"></script>
+        <script src="navbar.js"></script>
+
+        <!-- Flatpickr JS -->
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
+        <script>
+            if (document.getElementById('jadwal')) {
+                flatpickr("#jadwal", {
+                    enableTime: true,
+                    dateFormat: "d/m/Y H:i",
+                    time_24hr: true,
+                    locale: "id",
+                    minDate: "today",
+                    minuteIncrement: 15,
+                    placeholder: "Pilih tanggal dan waktu",
+                    disableMobile: true
+                });
+            }
+        </script>
+    
+
+</body>
+</html>

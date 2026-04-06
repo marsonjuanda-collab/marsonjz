@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Rute & Harga - Traphel</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=SN+Pro:wght@200..900&display=swap" rel="stylesheet">
+
+    <!-- css -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+        <section class="hero-rute" id="hero-rute">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="hero-rute-badge" id="activeRegionBadge">
+                            <i class="bi bi-map"></i> Rute & Harga
+                        </div>
+                        <h1 class="hero-rute-title">Pilih <span class="highlight">Rute Perjalanan</span> Anda</h1>
+                        <p class="hero-rute-description">Tersedia berbagai pilihan rute antar kota di Sumatra, Jawa, dan Kalimantan dengan harga yang transparan dan kompetitif.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="hero-rute-image text-center">
+                            <img src="img/about-traphel.png" alt="Rute Traphel" class="img-fluid" style="max-width: 80%;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="rute-list-section" id="rute-list" style="padding: 60px 0;">
+            <div class="container">
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">Semua Rute</button>
+                    <button class="filter-btn" data-filter="sumatra">Sumatra</button>
+                    <button class="filter-btn" data-filter="jawa">Jawa</button>
+                    <button class="filter-btn" data-filter="kalimantan">Kalimantan</button>
+                </div>
+                <div class="row g-4" id="ruteGrid"></div>
+            </div>
+        </section>
+
+        <footer class="footer-simple">
+            <div class="container">
+                <div class="footer-simple-content">
+                    <div class="footer-simple-brand">
+                        <img src="img/traphel-logo-footer.png" alt="Traphel Logo" class="footer-simple-logo">
+                        <p class="footer-simple-tagline">Agen Travel Door to Door Terpercaya<br>Melayani Sumatra, Jawa & Kalimantan</p>
+                    </div>
+                    <div class="footer-simple-links">
+                        <div class="footer-simple-col">
+                            <h4>Tentang</h4>
+                            <ul>
+                                <li><a href="index.html#tentang">Tentang Kami</a></li>
+                                <li><a href="index.html#keunggulan">Keunggulan</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-simple-col">
+                            <h4>Layanan</h4>
+                            <ul>
+                                <li><a href="index.html#rute-populer">Rute Populer</a></li>
+                                <li><a href="index.html#bookingForm">Pesan Travel</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-simple-col">
+                            <h4>Kontak</h4>
+                            <ul>
+                                <li><i class="bi bi-whatsapp"></i> +62 812 3456 7890</li>
+                                <li><i class="bi bi-envelope"></i> info@traphel.com</li>
+                            </ul>
+                        </div>
+                        <div class="footer-simple-col">
+                            <h4>Ikuti Kami</h4>
+                            <div class="footer-simple-social">
+                                <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                                <a href="#" class="social-link"><i class="bi bi-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-simple-bottom">
+                        <div class="footer-simple-copyright">
+                            <p>© 2026 Traphel. All Rights Reserved.</p>
+                            <p class="footer-simple-credit">Web Design By Marson</p>
+                        </div>
+                        <div class="footer-simple-policy">
+                            <a href="#">Privacy Policy</a>
+                            <span>•</span>
+                            <a href="#">Terms of Service</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="rute.js"></script>
+        <script src="navbar.js"></script>
+        <script src="data-rute.js"></script>
+
+</body>
+</html>
